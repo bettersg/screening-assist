@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+pypdf
+sentence-transformers
+httpx
+python-multipart
+aiofiles
+faiss-cpu
+numpy
+rank-bm25
