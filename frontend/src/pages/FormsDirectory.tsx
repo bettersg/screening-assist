@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { 
+import {
   ExternalLink,
+  ArrowRight,
   Shield,
   AlertTriangle,
   ChevronRight
@@ -17,6 +18,7 @@ interface FormItem {
   category: string;
   url: string;
   required?: boolean;
+  internal?: boolean;
 }
 
 const forms: FormItem[] = [
@@ -43,6 +45,15 @@ const forms: FormItem[] = [
     agency: 'form.gov.sg',
     category: 'reporting',
     url: 'https://form.gov.sg/684907aa2bb4de915c12c755',
+  },
+  {
+    id: 'fsc-aim',
+    name: 'FSC-AIM — Suicide Screening & Intervention',
+    description: 'Guided suicide screening and intervention assessment following the FSC-AIM framework. Includes C-SSRS screening, risk assessment, safety planning, and monitoring.',
+    agency: 'ScreeningAssist',
+    category: 'assessment',
+    url: '/forms/fsc-aim',
+    internal: true,
   },
 ];
 
@@ -94,14 +105,8 @@ export default function FormsDirectory() {
       {/* Main Content */}
       <div className="max-w-6xl mx-auto px-6 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          {forms.map((form) => (
-            <a
-              key={form.id}
-              href={form.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block"
-            >
+          {forms.map((form) => {
+            const cardContent = (
               <Card className="h-full hover:shadow-lg hover:border-blue-200 transition-all duration-300 group">
                 <CardContent className="p-6">
                   <div className="flex items-start gap-4">
@@ -137,8 +142,8 @@ export default function FormsDirectory() {
                               {form.category}
                             </Badge>
                             <div className="inline-flex items-center gap-2 text-sm font-medium text-blue-600 group-hover:text-blue-700 transition-colors">
-                              <span>Open form</span>
-                              <ExternalLink className="h-4 w-4" />
+                              <span>{form.internal ? 'Start assessment' : 'Open form'}</span>
+                              {form.internal ? <ArrowRight className="h-4 w-4" /> : <ExternalLink className="h-4 w-4" />}
                             </div>
                           </div>
                         </div>
@@ -147,8 +152,24 @@ export default function FormsDirectory() {
                   </div>
                 </CardContent>
               </Card>
-            </a>
-          ))}
+            );
+
+            return form.internal ? (
+              <Link key={form.id} to={form.url} className="block">
+                {cardContent}
+              </Link>
+            ) : (
+              <a
+                key={form.id}
+                href={form.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                {cardContent}
+              </a>
+            );
+          })}
         </div>
       </div>
     </div>

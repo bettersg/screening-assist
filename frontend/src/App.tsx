@@ -5,6 +5,7 @@ import { useState } from 'react';
 import PublicHome from './pages/PublicHome';
 import PublicSearchComingSoon from './pages/PublicSearchComingSoon';
 import FormsDirectory from './pages/FormsDirectory';
+import FscAimAssessment from './pages/FscAimAssessment';
 import Login from './pages/Login';
 
 // Authenticated pages
@@ -47,6 +48,7 @@ function App() {
         <Route path="/" element={<PublicHome />} />
         <Route path="/search" element={<PublicSearchComingSoon />} />
         <Route path="/forms" element={<FormsDirectory />} />
+        <Route path="/forms/fsc-aim" element={<FscAimAssessment />} />
         <Route path="/login" element={
           user ? <Navigate to="/app" replace /> : <Login onLogin={handleLogin} />
         } />
